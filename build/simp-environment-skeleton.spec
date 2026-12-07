@@ -150,6 +150,9 @@ cp -r environments/* %{buildroot}/%{prefix}
   `openvoxdb` and `openvoxdb-termini` packages
 - Use the release number from `build/rpm_metadata/release`, so RPM rebuilds
   get a new release instead of replacing the published RPMs
+- `site.pp` no longer includes `compliance_markup` or sets
+  `$compliance_profile`; SIMP 7 uses the Compliance Engine level in
+  `hiera.yaml` instead
 
 * Mon Nov 16 2026 hcaballero2 <hcaballero02@gmail.com> - 7.4.0-1
 - Replace `simp_options::haveged` with `pupmod::rngd` and the `rngd` service

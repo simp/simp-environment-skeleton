@@ -20,10 +20,6 @@ Exec {
 #   * `poss` - only include pupmod by default to configure the agent
 $simp_scenario = 'simp'
 
-# Map SIMP parameters to NIST Special Publication 800-53, Revision 4
-# See modules/compliance_markup/data/compliance_profiles for more options.
-$compliance_profile = 'nist_800_53_rev4'
-
 # Place Hiera customizations based on this variable in data/hostgroups/${::hostgroup}.yaml
 #
 # Example hostgroup declaration using a regex match on the hostname:
@@ -47,6 +43,3 @@ $hiera_class_exclusions = lookup('class_exclusions', Array[String], 'unique', []
 $hiera_included_classes = $hiera_classes - $hiera_class_exclusions
 
 include $hiera_included_classes
-
-# For proper functionality, the compliance_markup list needs to be included *absolutely last*
-include compliance_markup
