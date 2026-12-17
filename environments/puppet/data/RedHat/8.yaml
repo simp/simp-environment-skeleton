@@ -1,0 +1,4 @@
+---
+# EL8 has no PostgreSQL packages in the repositories under the names
+# openvoxdb asks for.  Install PostgreSQL from the OS module stream instead.
+openvoxdb::database::postgresql::manage_dnf_module: true

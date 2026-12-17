@@ -43,7 +43,7 @@ end
 
 Summary: The SIMP Environment Skeleton
 Name: simp-environment-skeleton
-Version: 8.1.0
+Version: 8.2.0
 Release: %{lua: print(package_release)}%{?dist}
 # The entire source code is Apache License 2.0 except the following, which are
 # OpenSSL:
@@ -113,6 +113,8 @@ cp -r environments/* %{buildroot}/%{prefix}
 %{prefix}/puppet/data/scenarios/simp.yaml
 %{prefix}/puppet/data/scenarios/simp_lite.yaml
 %{prefix}/puppet/data/scenarios/poss.yaml
+%{prefix}/puppet/data/RedHat/8.yaml
+%{prefix}/puppet/data/RedHat/9.yaml
 %{prefix}/puppet/data/default.yaml
 %{prefix}/puppet/manifests/site.pp
 
@@ -128,6 +130,13 @@ cp -r environments/* %{buildroot}/%{prefix}
 %attr(0755,-,-) %{prefix}/secondary/FakeCA/usergen_nopass.sh
 
 %changelog
+* Thu Dec 17 2026 hcaballero2 <hcaballero02@gmail.com> - 8.2.0-1
+- Add `data/RedHat/8.yaml` and `data/RedHat/9.yaml`, loaded by a new
+  `<os family>/<major release>.yaml` path in the "Per-OS data" level of
+  `hiera.yaml`. They set `openvoxdb::database::postgresql::manage_dnf_module`
+  so the PostgreSQL that OpenVoxDB uses is installed from the OS module
+  streams on EL8 and EL9
+
 * Tue Dec 15 2026 Steven Pritchard <steve@sicura.us> - 8.1.0-1
 - The `simp`, `simp_lite` and `poss` scenarios set `lookup_options` to merge
   `compliance_engine::enforcement` with `unique`, so a profile list set in
